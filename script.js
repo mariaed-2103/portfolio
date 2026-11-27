@@ -1,9 +1,9 @@
 // @ts-check
-/** @typedef {{slug:"lumine"|"clarus"|"fitfoco",name:string,description:string,tags:string[],accent:string,site?:string}} Project */
+/** @typedef {{slug:"lumine"|"clarus"|"fitfoco",name:string,description?:string,tags:string[],accent:string,site?:string}} Project */
 /** @typedef {{key:"code"|"design"|"business",tag:string,title:string,description:string,accent:string}} WorkPillar */
 /** @type {Project[]} */
 const projectData = [
-  { slug: 'lumine', name: 'Lumine', description: 'Sistema web de custos e rentabilidade para esteticistas autônomas.', tags: ['React', 'Java', 'Spring Boot', 'PostgreSQL'], accent: '#FFC8A8' },
+  { slug: 'lumine', name: 'Lumine', tags: ['React', 'Java', 'Spring Boot', 'PostgreSQL'], accent: '#FFC8A8' },
   { slug: 'clarus', name: 'Clarus', description: 'Controle financeiro pessoal com lançamentos em linguagem natural.', tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle'], accent: '#CDBBF5', site: 'https://www.clarusfinancas.com.br/' },
   { slug: 'fitfoco', name: 'FitFoco', description: 'App para montar treinos, marcar conclusões e acompanhar o progresso.', tags: ['Flutter', 'Dart', 'Firebase', 'Firestore'], accent: '#F9A8D4' },
 ];
@@ -31,10 +31,13 @@ function renderProjects() {
     copy.className = 'project-copy';
     const title = document.createElement('h3');
     title.textContent = project.name;
-    const description = document.createElement('span');
-    description.className = 'project-description';
-    description.textContent = project.description;
-    copy.append(title, description);
+    copy.append(title);
+    if (project.description) {
+      const description = document.createElement('span');
+      description.className = 'project-description';
+      description.textContent = project.description;
+      copy.append(description);
+    }
     if (project.site) {
       const siteLink = document.createElement('a');
       siteLink.className = 'project-link project-site-link';
